@@ -147,25 +147,31 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 
 .hero {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
+  grid-template-columns: clamp(86px, 26vw, 108px) minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 20px;
   align-items: start;
-  padding-top: 36px;
-  padding-bottom: 44px;
+  padding-top: 30px;
+  padding-bottom: 40px;
 }
 
-.hero-photo { margin: 0; }
+.hero-photo {
+  margin: 0;
+  align-self: start;
+}
 
 .hero-photo img {
   display: block;
-  width: 112px;
+  width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: 50% 22%;
-  border-radius: 14px;
+  border-radius: 11px;
 }
 
-.hero-text { max-width: 40em; }
+.hero-copy { min-width: 0; max-width: 40em; }
+
+.hero .actions { grid-column: 1 / -1; margin-top: 0; }
 
 .eyebrow {
   font-size: 0.8125rem;
@@ -176,7 +182,7 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 }
 
 h1 {
-  font-size: clamp(2.7rem, 7.5vw, 4.4rem);
+  font-size: clamp(1.75rem, 8vw, 4.4rem);
   line-height: 1.02;
   letter-spacing: -0.04em;
   margin-top: 10px;
@@ -440,9 +446,10 @@ h1 {
 @media (min-width: 640px) {
   .wrap { padding: 0 32px; }
   .hero {
-    grid-template-columns: 128px minmax(0, 1fr);
-    gap: 26px;
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 24px;
   }
+  .hero .actions { grid-column: 2; margin-top: 30px; }
   .hero-photo img { width: 100%; border-radius: 16px; }
   .contact-list li {
     flex-direction: row;
@@ -469,10 +476,11 @@ h1 {
 @media (min-width: 900px) {
   .hero {
     grid-template-columns: 136px minmax(0, 1fr);
-    gap: 40px;
+    column-gap: 40px;
     padding-top: 64px;
     padding-bottom: 72px;
   }
+  .hero .actions { margin-top: 30px; }
   .work { padding: 34px 0; }
   .work-desc { max-width: 46em; }
   .shots img { height: 320px; }
