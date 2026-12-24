@@ -146,11 +146,11 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 /* ---------- hero ---------- */
 
 .hero {
-  display: grid;
-  gap: 36px;
-  padding-top: 40px;
-  padding-bottom: 56px;
+  padding-top: 44px;
+  padding-bottom: 52px;
 }
+
+.hero-text { max-width: 46em; }
 
 .eyebrow {
   font-size: 0.8125rem;
@@ -161,7 +161,7 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 }
 
 h1 {
-  font-size: clamp(2.6rem, 7.5vw, 4rem);
+  font-size: clamp(2.7rem, 7.5vw, 4.4rem);
   line-height: 1.02;
   letter-spacing: -0.04em;
   margin-top: 10px;
@@ -204,14 +204,7 @@ h1 {
   margin-top: 30px;
 }
 
-.hero-photo { margin: 0; max-width: 340px; }
-.hero-photo img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: var(--radius);
-  background: var(--bg-soft);
-}
+
 
 /* ---------- sections ---------- */
 
@@ -409,6 +402,21 @@ h1 {
 
 /* ---------- contact ---------- */
 
+.contact-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.contact-photo {
+  order: -1;
+  width: 96px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 12px;
+  background: var(--bg-soft);
+}
+
 .contact-list { display: grid; }
 
 .contact-list li {
@@ -453,6 +461,11 @@ h1 {
 
 @media (min-width: 640px) {
   .wrap { padding: 0 32px; }
+  .contact-photo {
+    order: 0;
+    width: 200px;
+    border-radius: 16px;
+  }
   .contact-list li {
     flex-direction: row;
     flex-wrap: wrap;
@@ -462,7 +475,6 @@ h1 {
   }
   body { font-size: 17px; }
   .topbar-inner { min-height: 64px; }
-  .hero-photo { max-width: 300px; }
   .section { padding-top: 56px; padding-bottom: 56px; }
 }
 
@@ -473,18 +485,19 @@ h1 {
   .stack > div:nth-child(2) { border-top: 0; padding-top: 0; }
   .edu { grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .section { grid-template-columns: 150px minmax(0, 1fr); column-gap: 40px; align-items: start; }
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
+    align-items: start;
+  }
   .section-label { padding-top: 6px; }
 }
 
 @media (min-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) 340px;
-    column-gap: 56px;
-    align-items: center;
-    padding-top: 64px;
-    padding-bottom: 72px;
+    padding-top: 80px;
+    padding-bottom: 88px;
   }
-  .hero-photo { max-width: none; }
   .work { padding: 34px 0; }
   .work-desc { max-width: 46em; }
   .shots img { height: 320px; }
